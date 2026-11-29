@@ -128,8 +128,26 @@ public class FuncoesAdmin {
         } while (true);
     }
 
-    public static void estatisticasVendas(){
-        System.out.println("teste estatistica fun");
+    public static void estatisticasVendas() throws FileNotFoundException {
+        // criar caminho para o ficheiro de bilhetes
+        String caminho = "Files/GrandeEcra_Bilhetes.csv";
+
+        String[][] matrizBilhetes = lerFicheiroParaMatriz(caminho, ";");
+
+        // variáveis para as estatísticas
+        int totalBilhetesVendidos = 0;
+        double receitaTotal = 0;
+        double valorMedioPorBilhete = 0;
+
+        for (int i = 0; i < matrizBilhetes.length; i++) {
+            // Contar os bilhetes vendidos
+            totalBilhetesVendidos++;
+
+            
+
+        }
+
+
     }
     public static void receitaSala(){
         System.out.println("teste receita sala func");
