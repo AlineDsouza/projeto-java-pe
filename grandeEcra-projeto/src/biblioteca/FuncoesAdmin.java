@@ -45,9 +45,89 @@ public class FuncoesAdmin {
 
     }
 
-    public static void consultarFicheiros(){
-        System.out.println("teste consulta Fich func");
+    public static void consultarFicheiros() throws FileNotFoundException {
+
+        //submenu com os nove ficheiros do projeto
+        Scanner input = new Scanner(System.in);
+        int opcao;
+        String caminho;
+
+        //submenu
+        do {
+            System.out.println("\n===== CONSULTAR FICHEIROS =====");
+            System.out.println("1 - GrandeEcra_Bilhetes.csv");
+            System.out.println("2 - GrandeEcra_Filmes.csv");
+            System.out.println("3 - GrandeEcra_AdminLogin.csv");
+            System.out.println("4 - GrandeEcra_Quiz.csv");
+            System.out.println("5 - Sala_Mar.csv");
+            System.out.println("6 - Sala_Terra.csv");
+            System.out.println("7 - Sala_Sol.csv");
+            System.out.println("8 - GrandeEcra_Cartaz.txt");
+            System.out.println("9 - GrandeEcra_Copyright.txt");
+            System.out.println("0 - Voltar");
+
+            System.out.print("Escolha uma opção: ");
+            opcao = input.nextInt();
+            caminho = "";
+
+        // administrador escolhe um ficheiro
+
+            switch (opcao){
+                case 0:
+                    System.out.println("A voltar ao menu ADMIN...");
+                return;
+                case 1:
+                    caminho = "Files/GrandeEcra_Bilhetes.csv";
+                    break;
+
+                case 2:
+                    caminho = "Files/GrandeEcra_Filmes.csv";
+                    break;
+
+                case 3:
+                    caminho = "Files/GrandeEcra_AdminLogin.csv";
+                    break;
+
+                case 4:
+                    caminho = "Files/GrandeEcra_Quiz.csv";
+                    break;
+
+                case 5:
+                    caminho = "Files/Sala_Mar.csv";
+                    break;
+
+                case 6:
+                    caminho = "Files/Sala_Terra.csv";
+                    break;
+
+                case 7:
+                    caminho = "Files/Sala_Sol.csv";
+                    break;
+
+                case 8:
+                    caminho = "GrandeEcra_Ficheiros/GrandeEcra_Cartaz.txt";
+                    break;
+
+                case 9:
+                    caminho = "GrandeEcra_Ficheiros/GrandeEcra_Copyright.txt";
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+                    break;
+            }
+
+        //Imprimir o conteúdo completo desse ficheiro, incluindo o cabeçalho, quando existir
+            if (opcao >= 1 && opcao <= 9){
+                System.out.println("\n===== CONTEÚDO DO FICHEIRO SELECIONADO =====");
+
+                imprimirFicheiro(caminho);
+            }
+
+            esperarEnter();
+        } while (true);
     }
+
     public static void estatisticasVendas(){
         System.out.println("teste estatistica fun");
     }

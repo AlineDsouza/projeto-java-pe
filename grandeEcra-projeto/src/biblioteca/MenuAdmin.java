@@ -1,12 +1,13 @@
 package biblioteca;
 
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import static biblioteca.FuncoesAdmin.*;
 
 public class MenuAdmin {
 
-    public static void menuAdmin(){
+    public static void menuAdmin() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
         int opcao;
         do {
