@@ -1,8 +1,8 @@
-package biblioteaca;
+package biblioteca;
 
 import java.util.Scanner;
 
-import static biblioteaca.FuncoesAdmin.*;
+import static biblioteca.FuncoesAdmin.*;
 
 public class MenuAdmin {
 

@@ -1,4 +1,4 @@
-package biblioteaca;
+package biblioteca;
 
 public class FuncoesAdmin {
     public static void loginAdmin(){

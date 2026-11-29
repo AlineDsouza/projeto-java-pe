@@ -1,11 +1,13 @@
-package biblioteaca;
+package biblioteca;
 
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-import static biblioteaca.FuncoesCliente.*;
+import static biblioteca.FuncoesBase.imprimirFicheiro;
+import static biblioteca.FuncoesCliente.*;
 
 public class MenuCliente {
-    public static void menuCliente(){
+    public static void menuCliente() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
         int opcao;
         do {
@@ -34,13 +36,17 @@ public class MenuCliente {
                     break;
                 case 2:
                     System.out.println("Consultar cartaz cinematografico ");
-                    consultarArquivos("Files/GrandeEcra_Cartaz.txt");
+                    try {
+                        consultarArquivos("Files/GrandeEcra_Cartaz.txt");
+                    } catch (FileNotFoundException exception){
+                        System.out.println("Cartaz não encontrado");
+                    }
+
                     break;
                 case 03:
-                    System.out.println("Pesquisar filmes");
-                    pesquisarFilme();
+                    //System.out.println("Pesquisar filmes");
+                    pesquisarFilmes();
                 case 04:
-                    System.out.println("Visualizar mapa de uma sala");
                     visualizarMapa();
                 case 05:
                     System.out.println("Reservar bilhetes");

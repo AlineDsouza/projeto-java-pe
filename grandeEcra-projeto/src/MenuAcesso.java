@@ -1,12 +1,10 @@
-import biblioteaca.MenuAdmin;
-
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-import static biblioteaca.MenuAdmin.menuAdmin;
-import static biblioteaca.MenuCliente.menuCliente;
+import static biblioteca.MenuCliente.menuCliente;
 
 public class MenuAcesso {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
         int opcao;
 
