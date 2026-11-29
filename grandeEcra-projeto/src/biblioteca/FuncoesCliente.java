@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import static biblioteca.FuncoesBase.*;
+import static biblioteca.MenuCliente.menuCliente;
 
 public class FuncoesCliente {
 
@@ -61,12 +62,14 @@ public class FuncoesCliente {
         //chamar função que pesquisa por género
         pesquisarFilmeGenero( matrizFilmes,nomeGeneroPesquisa);
         esperarEnter();
+
     }
 
     public static void visualizarMapa() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
         int opcao;
         String caminho = "";
+        String nomeSala = "";
 
         System.out.println("Visualizar mapa de uma sala");
         System.out.println("1 - Mar");
@@ -80,21 +83,26 @@ public class FuncoesCliente {
         switch (opcao){
             case 1:
                 caminho = "Files/Sala_Mar.csv";
+                nomeSala = "SALA MAR";
                 imprimirFicheiro(caminho);
                 break;
             case 2:
                 caminho = "Files/Sala_Terra.csv";
+                nomeSala = "SALA TERRA";
                 imprimirFicheiro(caminho);
                 break;
             case 3:
                 caminho = "Files/Sala_Sol.csv";
+                nomeSala = "SALA SOL";
                 imprimirFicheiro(caminho);
                 break;
             default:
                 System.out.println("\nOpção Inválida: " + opcao + "\n");
                 break;
         }
+
         esperarEnter();
+        menuCliente();
     }
 
 

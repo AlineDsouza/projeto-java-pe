@@ -1,7 +1,9 @@
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
+import static biblioteca.FuncoesAdmin.loginAdmin;
 import static biblioteca.MenuCliente.menuCliente;
+import static biblioteca.MenuAdmin.menuAdmin;
 
 public class MenuAcesso {
     public static void main(String[] args) throws FileNotFoundException {
@@ -18,15 +20,19 @@ public class MenuAcesso {
             System.out.println("Digite a opção: ");
             opcao = input.nextInt();
 
-            switch (opcao){
+                switch (opcao){
                 case 0:
                     System.out.println("Selecionou sair...");
                     break;
                 case 1:
-                    System.out.println("teste admin");
-                    // se loginAdmin() for verdadeiro --> entra em menuAdmin();
-                    // se nao
-                    //mensagem de login invalido
+                    System.out.print("Username: ");
+                    String utilizador = input.next();
+
+                    System.out.print("Password: ");
+                    String senha = input.next();
+
+                    // Se o login for válido, entra no menuAdmin()
+                    loginAdmin(utilizador, senha);
 
                     break;
                 case 2:

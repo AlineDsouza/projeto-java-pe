@@ -27,9 +27,8 @@ public class MenuCliente {
 
             switch (opcao){
                 case 0:
-                    System.out.println("Voltar");
-                    // chama o menu MenuAcesso (MENU PRINCIPAL)e unico lugar onde posso sair do programa
-                    break;
+                    System.out.println("Voltar ao menu principal");
+                    return;
                 case 1:
                     System.out.println("Novo registo");
                     novoRegisto();
@@ -43,19 +42,19 @@ public class MenuCliente {
                     }
 
                     break;
-                case 03:
+                case 3:
                     //System.out.println("Pesquisar filmes");
                     pesquisarFilmes();
-                case 04:
+                case 4:
                     visualizarMapa();
-                case 05:
+                case 5:
                     System.out.println("Reservar bilhetes");
                     reservarBilhetes();
-                case 06:
+                case 6:
                     System.out.println("Recomendar filmes");
                     recomendarFilmes();
                     break;
-                case 07:
+                case 7:
                     System.out.println("Quiz cinematografico ");
                     quiz();
                     break;
@@ -64,6 +63,6 @@ public class MenuCliente {
                     break;
             }
 
-        }while (opcao != 0);
+        }while (true);
     }
 }

@@ -26,13 +26,13 @@ public class FuncoesBase {
         }
     }
 
-
+    //função mantém o cabeçalho
     public static void imprimirMatriz(String[][] matriz) {
 
         // Impressão da matriz
         for (int linha = 0; linha < matriz.length; linha++) {
             for (int coluna = 0; coluna < matriz[0].length; coluna++) {
-                System.out.print(matriz[linha][coluna] + "\t | ");
+                System.out.print(matriz[linha][coluna] + "\n | ");
             }
             System.out.println();
         }
@@ -67,11 +67,13 @@ public class FuncoesBase {
         return colunas.length;
     }
 
+    // sem cabeçalho
     public static String[][] lerFicheiroParaMatriz(String caminho, String separador) throws FileNotFoundException {
 
         int numeroLinhas = contarLinhasFicheiro(caminho);
         int numeroColunas = contarColunasFicheiro(caminho, separador);
 
+        //reserva espaço na matriz apenas para as linhas de dados, sem contar o cabeçalho
         String[][] matrizFilmes = new String[numeroLinhas - 1][numeroColunas];
 
 
@@ -82,6 +84,34 @@ public class FuncoesBase {
 
         // Avançar cabeçalho
         sc.nextLine();
+
+
+        while (sc.hasNextLine()) {
+
+            String linhaAtual = sc.nextLine();
+
+            matrizFilmes[linhaPreencher] = linhaAtual.split(separador);
+
+            linhaPreencher++;
+        }
+
+
+        return matrizFilmes;
+    }
+
+    // com cabeçalho
+    public static String[][] lerFicheiroParaMatrizCabecalho(String caminho, String separador) throws FileNotFoundException {
+
+        int numeroLinhas = contarLinhasFicheiro(caminho);
+        int numeroColunas = contarColunasFicheiro(caminho, separador);
+
+        String[][] matrizFilmes = new String[numeroLinhas][numeroColunas];
+
+
+        File ficheiro = new File(caminho);
+        Scanner sc = new Scanner(ficheiro);
+
+        int linhaPreencher = 0;
 
 
         while (sc.hasNextLine()) {

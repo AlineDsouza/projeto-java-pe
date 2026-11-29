@@ -1,14 +1,48 @@
 package biblioteca;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+import static biblioteca.FuncoesBase.*;
+import static biblioteca.MenuAdmin.menuAdmin;
 public class FuncoesAdmin {
-    public static void loginAdmin(){
-        //se selecionar adimin
-        //pedir senha
-        // abrir ficheiro
-        //buscar no csv - GrandeEcra_AdminLogin
-        //comparar se é igual
-        //então chamar função  menuAdmin()
-        System.out.println("teste login func");
+
+    public static void loginAdmin(String utilizador, String senha){
+        System.out.println("\n===== BEM VINDO(A) ADMIN =====");
+
+        // cria variável para verificar se login é valido
+        boolean isLoginValido = false;
+
+        try {
+            // Ler o ficheiro com logins e senhas para uma matriz
+            String[][] matrizLoginFich = lerFicheiroParaMatrizCabecalho("Files/GrandeEcra_AdminLogin.csv", ";");
+
+            // Percorrer a matriz
+            for (int linha = 0; linha < matrizLoginFich.length; linha++) {
+
+                // Verificar utilizador e senha
+                if (matrizLoginFich[linha][0].equals(utilizador)
+                        && matrizLoginFich[linha][1].equals(senha)) {
+
+                    isLoginValido = true;
+                }
+            }
+
+            // Verificar se o login é válido
+            if (isLoginValido) {
+                menuAdmin();
+            } else {
+                System.out.println("Credenciais inválidas!");
+            }
+
+        } catch (FileNotFoundException e) {
+            //System.out.println("Algo não correu bem! Clique ENTER para voltar ao o menu inicial... \n");
+
+            System.out.println("Erro ao encontrar o ficheiro!");
+            System.out.println(e.getMessage()); esperarEnter();
+        }
+
     }
 
     public static void consultarFicheiros(){

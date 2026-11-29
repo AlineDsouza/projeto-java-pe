@@ -25,9 +25,8 @@ public class MenuAdmin {
 
             switch (opcao){
                 case 0:
-                    System.out.println("Voltar");
-                    // chama o menu MenuAcesso (MENU PRINCIPAL)e unico lugar onde posso sair do programa
-                    break;
+                    System.out.println("Voltar ao menu principal");
+                    return;
                 case 1:
                     System.out.println("Consultar ficheiros");
                     consultarFicheiros();
@@ -36,24 +35,27 @@ public class MenuAdmin {
                     System.out.println("Estatisticas gerais de vendas");
                     estatisticasVendas();
                     break;
-                case 03:
+                case 3:
                     System.out.println("Receita por sala");
                     receitaSala();
-                case 04:
+                    break;
+                case 4:
                     System.out.println("Receita por filme");
                     receitaFilme();
-                case 05:
+                    break;
+                case 5:
                     System.out.println("Top 3 filmes com maior receita ");
                     topFilmesMaiorReceita();
                     break;
-                case 06:
+                case 6:
                     System.out.println("Resetar lotacao de uma sala");
                     resetarAriquivo();
+                    break;
                 default:
                     System.out.println("\nOpção Inválida: " + opcao + "\n");
                     break;
             }
 
-        }while (opcao != 0);
+        }while (true);
     }
 }
