@@ -57,7 +57,7 @@ public class FuncoesCliente {
 
         // Pedir género pretendido ao utilizador
         System.out.print("Qual nome o género deseja pesquisar? ");
-        nomeGeneroPesquisa = input.nextLine();
+        nomeGeneroPesquisa = input.nextLine().trim();
 
         //chamar função que pesquisa por género
         pesquisarFilmeGenero( matrizFilmes,nomeGeneroPesquisa);

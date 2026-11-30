@@ -135,7 +135,7 @@ public class FuncoesBase {
         for (int linha = 0; linha < matriz.length; linha++){
 
             if (matriz[linha][2].equalsIgnoreCase(genero)) {
-                System.out.println("TÍTULO | " + matriz[linha][1] + "REALIZADOR | " + matriz[linha][3] + "ANO | " + matriz[linha][4] + "DURAÇÃO | " + matriz[linha][5]);
+                System.out.println("TÍTULO | " + matriz[linha][1] + " | REALIZADOR | " + matriz[linha][3] + " | ANO | " + matriz[linha][4] + " | DURAÇÃO | " + matriz[linha][5]);
                 contador++;
             }
         }
