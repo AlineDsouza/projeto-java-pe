@@ -135,17 +135,27 @@ public class FuncoesAdmin {
         String[][] matrizBilhetes = lerFicheiroParaMatriz(caminho, ";");
 
         // variáveis para as estatísticas
-        int totalBilhetesVendidos = 0;
+
+        //  total de bilhetes igual ao número de linhas da matriz
+        double totalBilhetesVendidos = matrizBilhetes.length;
         double receitaTotal = 0;
         double valorMedioPorBilhete = 0;
 
         for (int i = 0; i < matrizBilhetes.length; i++) {
-            // Contar os bilhetes vendidos
-            totalBilhetesVendidos++;
-
-            
-
+            receitaTotal = receitaTotal + Double.parseDouble(matrizBilhetes[i][10]);
         }
+
+        // calcular valor médio
+        if(totalBilhetesVendidos > 0){
+            valorMedioPorBilhete = receitaTotal / totalBilhetesVendidos;
+        } else {
+            System.out.println(" Sem bilhetes vendidos... ");
+        }
+
+        // apresentar estatísticas
+        System.out.println(" Total de bilhetes vendidos: " + totalBilhetesVendidos);
+        System.out.println("Receito total: " + receitaTotal + " €");
+        System.out.println("Valor médio por bilhete: " + valorMedioPorBilhete + " €");
 
 
     }
