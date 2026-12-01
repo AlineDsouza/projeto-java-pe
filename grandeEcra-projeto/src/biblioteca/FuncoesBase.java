@@ -144,5 +144,35 @@ public class FuncoesBase {
         }
     }
 
+    public static void imprimirMapaSala(String[][] matrizSala, String[] linhaAlfabeto) {
+
+        // percorrer a matriz para apresentar as filas e os lugares
+        for (int i = 0; i < matrizSala.length; i++) {
+
+            // apresentar a letra correspondente à fila
+            System.out.print("   " + linhaAlfabeto[i] + " ");
+
+            for (int j = 0; j < matrizSala[i].length; j++) {
+
+                //  O para disponível e X para ocupado
+                if (matrizSala[i][j].equals("0")) {
+                    System.out.print(" O ");
+                } else {
+                    System.out.print(" X ");
+                }
+            }
+
+            System.out.println();
+        }
+    }
+
+    public static void imprimirEstatisticas(int lotacaoTotal, int lugarDisponivel, int lugarOcupado, int taxaOcupacao) {
+
+        // apresentar mensagem
+        System.out.println("\nO - Disponível | X - Ocupado");
+
+        // apresentar estatísticas
+        System.out.println("Lotação: " + lotacaoTotal + " | Disponíveis: " + lugarDisponivel + " | Ocupados: " + lugarOcupado);
+    }
 
 }

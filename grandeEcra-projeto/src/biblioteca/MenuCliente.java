@@ -45,11 +45,14 @@ public class MenuCliente {
                 case 3:
                     //System.out.println("Pesquisar filmes");
                     pesquisarFilmes();
+                    break;
                 case 4:
                     visualizarMapa();
+                    break;
                 case 5:
                     System.out.println("Reservar bilhetes");
                     reservarBilhetes();
+                    break;
                 case 6:
                     System.out.println("Recomendar filmes");
                     recomendarFilmes();

@@ -67,39 +67,92 @@ public class FuncoesCliente {
 
     public static void visualizarMapa() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
+
+        // criação das variáveis p utilizar no projeto
         int opcao;
+        int taxaOcupacao = 0;
+        int lugarOcupado = 0, lugarDisponivel = 0 ;
+
         String caminho = "";
         String nomeSala = "";
 
+
+        // alfabeto para  identificar as linhas na matriz
+        String [] linhaAlfabeto = {"A","B","C","D","E","F","G","H","I","J","K","L",
+                "M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"};
+
+        // opções de salas
         System.out.println("Visualizar mapa de uma sala");
         System.out.println("1 - Mar");
         System.out.println("2 - Terra");
         System.out.println("3 - Sol");
 
+        // utilizador escolhe a sala
         System.out.print("Escolha a sala: ");
-
         opcao = input.nextInt();
 
+        // identificar a sla de escolha do utilizador
         switch (opcao){
             case 1:
                 caminho = "Files/Sala_Mar.csv";
                 nomeSala = "SALA MAR";
-                imprimirFicheiro(caminho);
                 break;
             case 2:
                 caminho = "Files/Sala_Terra.csv";
                 nomeSala = "SALA TERRA";
-                imprimirFicheiro(caminho);
                 break;
             case 3:
                 caminho = "Files/Sala_Sol.csv";
                 nomeSala = "SALA SOL";
-                imprimirFicheiro(caminho);
                 break;
             default:
                 System.out.println("\nOpção Inválida: " + opcao + "\n");
-                break;
+                return;
         }
+
+        // ler o ficheiro para uma matriz
+        String[][] matrizSala = lerFicheiroParaMatriz(caminho, ";");
+
+        //  percorrer a matriz para contar os lugares disponíveis e ocupados
+        for (int i = 0; i < matrizSala.length; i++) {
+
+            for (int j = 0; j < matrizSala[i].length; j++) {
+
+                //  analisa cada lugar aqui (disponivel ou ocupado)
+                if (matrizSala[i][j].equals("0")) {
+                    lugarDisponivel++;
+                } else {
+                    lugarOcupado++;
+                }
+            }
+        }
+
+        // calcular a lotação total
+        int lotacaoTotal = lugarOcupado + lugarDisponivel;
+
+        // calcular a taxa de ocupação
+        taxaOcupacao = lugarOcupado / lotacaoTotal * 100;
+
+            //apresentar mapa sala
+            System.out.println("\n          " + nomeSala);
+            System.out.println("             ECRA");
+            System.out.println("      =================");
+
+            // apresentar números dos lugares
+
+                System.out.print("     ");
+
+                for (int j = 0; j < matrizSala[0].length; j++) {
+                    System.out.print((j + 1) + "  ");
+                }
+
+                System.out.println();
+
+        // chamar função para apresentar o mapa
+        imprimirMapaSala(matrizSala, linhaAlfabeto);
+
+        // chamar função para apresentar as estatísticas
+        imprimirEstatisticas(lotacaoTotal, lugarDisponivel, lugarOcupado, taxaOcupacao);
 
         esperarEnter();
         menuCliente();
