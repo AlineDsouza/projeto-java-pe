@@ -159,8 +159,79 @@ public class FuncoesAdmin {
 
 
     }
-    public static void receitaSala(){
+    public static void receitaSala() throws FileNotFoundException {
+        // cria caminho
+        String caminho = "Files/GrandeEcra_Bilhetes.csv";
         System.out.println("teste receita sala func");
+
+        //ler ficheiro para uma matriz
+        String[][] matrizBilhetesReceita = lerFicheiroParaMatriz(caminho,";");
+
+        // variével sala MAR
+        int bilheteMar = 0;
+        double receitaMar = 0;
+
+        //variével sala TERRA
+        int bilheteTerra = 0 ;
+        double receitaTerra = 0;
+
+        //variável sala SOL
+        int bilheteSol = 0;
+        double receitaSol = 0;
+
+        // percorre a matriz
+        for (int i = 0; i < matrizBilhetesReceita.length ; i++) {
+
+            //pega o nome da sala
+            String nomeSala = matrizBilhetesReceita[i][6];
+
+            //pega o valor do bilhete
+            double valorBilhete = Double.parseDouble(matrizBilhetesReceita[i][10]);
+
+            // recebe sala e calcula receita
+
+            switch (nomeSala){
+                case "Mar":
+                    receitaMar = receitaMar + valorBilhete;
+                    bilheteMar++;
+
+                    break;
+                case "Terra":
+                    receitaTerra = receitaTerra + valorBilhete;
+                    bilheteTerra++;
+                    break;
+                case "Sol":
+                    receitaSol = receitaSol + valorBilhete;
+                    bilheteSol++;
+                    break;
+                default:
+                    System.out.println("Sala não encontrada: " + nomeSala);
+                    break;
+            }
+
+        }
+        // apresentar os resultados
+        System.out.println("\n--- RECEITA POR SALA ---");
+
+        // Sala Mar
+        System.out.println("================================");
+        System.out.println("Sala Mar: ");
+        System.out.println("Bilhetes vendidos: " + bilheteMar);
+        System.out.println("Receita total: " + receitaMar + " €\n");
+
+        // Sala Terra
+        System.out.println("================================");
+        System.out.println("Sala Terra:");
+        System.out.println("Bilhetes vendidos: " + bilheteTerra);
+        System.out.println("Receita total: " + receitaTerra + " €\n");
+
+        // Sala Sol
+        System.out.println("================================");
+        System.out.println("Sala Sol:");
+        System.out.println("Bilhetes vendidos: " + bilheteSol);
+        System.out.println("Receita total: " + receitaSol + " €\n");
+
+        esperarEnter();
     }
     public static void receitaFilme(){
         System.out.println("teste receita filme func");

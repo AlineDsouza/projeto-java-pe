@@ -13,8 +13,8 @@ public class MenuAdmin {
         do {
             System.out.println("=========== MENU ADMINISTRADOR ===========");
             System.out.println("1 - Consultar ficheiros ");
-            System.out.println("2 -  Estatisticas gerais de vendas ");
-            System.out.println("2 - Receita por sala ");
+            System.out.println("2 - Estatisticas gerais de vendas ");
+            System.out.println("3 - Receita por sala ");
             System.out.println("4 - Receita por filme ");
             System.out.println("5 - Top 3 filmes com maior receita ");
             System.out.println("6 - Resetar lotacao de uma sala ");
