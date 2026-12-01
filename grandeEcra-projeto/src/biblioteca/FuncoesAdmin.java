@@ -233,8 +233,57 @@ public class FuncoesAdmin {
 
         esperarEnter();
     }
-    public static void receitaFilme(){
-        System.out.println("teste receita filme func");
+    public static void receitaFilme() throws FileNotFoundException {
+        // criar caminho
+        String caminho = "Files/GrandeEcra_Bilhetes.csv";
+
+        //ler todos bilhetes vendidos
+        String[][] matrizBilhetesReceita = lerFicheiroParaMatriz(caminho, ";");
+
+        //definir varáreis a ser utilizadas no projeto
+        String nomeFilme = "";
+        int numeroBilhetes = 0;
+        double receitaTotal = 0;
+
+        // solicitar título ao utilizador
+        Scanner input = new Scanner(System.in);
+        System.out.print("Digite o título do filme: ");
+        String tituloFilme = input.nextLine();
+
+
+        //contar quantidade de bilhetes
+        for (int i = 0; i < matrizBilhetesReceita.length; i++) {
+            // recebe nome do filme
+            nomeFilme = matrizBilhetesReceita[i][5];
+
+            // verifica se é igual ao filme escolhido pleo utilizador
+            if(nomeFilme.equalsIgnoreCase(tituloFilme)){
+
+                // conta quantidade de bilhetes
+                numeroBilhetes++;
+
+                // pega o valor do bilhete
+                double valorBilhete = Double.parseDouble(matrizBilhetesReceita[i][10]);
+
+                // soma o valor dos bilhetes
+                receitaTotal = receitaTotal + valorBilhete;
+            }
+
+        }
+
+        // se não houver vendas para esse filme, avisar utilizador
+        if (numeroBilhetes < 1){
+            System.out.println("Não foram vendidos bilhetes para este filme...");
+        } else {
+            // mostra resultados
+            System.out.println("\n--- RECEITA POR FILME ---");
+            System.out.println("================================");
+            System.out.println("Filme: " + tituloFilme);
+            System.out.println("Bilhetes vendidos: " + numeroBilhetes);
+            System.out.println("Receita total: " + receitaTotal + " €");
+        }
+
+        esperarEnter();
     }
     public static void topFilmesMaiorReceita(){
         System.out.println("teste top 3 func");
