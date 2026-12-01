@@ -107,7 +107,6 @@ public class FuncoesCliente {
                 break;
             default:
                 System.out.println("\nOpção Inválida: " + opcao + "\n");
-                return;
         }
 
         // ler o ficheiro para uma matriz
@@ -160,15 +159,15 @@ public class FuncoesCliente {
 
 
     public static void reservarBilhetes(){
-        System.out.println("teste");
+        System.out.println("Em construção...");
         esperarEnter();
     }
     public static void recomendarFilmes(){
-        System.out.println("teste");
+        System.out.println("Em construção...");
         esperarEnter();
     }
     public static void quiz(){
-        System.out.println("teste");
+        System.out.println("Em construção...");
         esperarEnter();
     }
 }

@@ -2,6 +2,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import static biblioteca.FuncoesAdmin.loginAdmin;
+import static biblioteca.FuncoesBase.*;
 import static biblioteca.MenuCliente.menuCliente;
 import static biblioteca.MenuAdmin.menuAdmin;
 
@@ -11,6 +12,9 @@ public class MenuAcesso {
         int opcao;
 
         do {
+            // limpar antes de apresentar o menu
+            limparConsole();
+
             System.out.println("=========== GRANDEECRA ===========");
             System.out.println("Grandes histórias merecem um grande ecrã.");
             System.out.println("1 - ADMIN");
@@ -22,9 +26,11 @@ public class MenuAcesso {
 
                 switch (opcao){
                 case 0:
-                    System.out.println("Selecionou sair...");
+                    limparConsole();
                     break;
                 case 1:
+                    limparConsole();
+                    System.out.println("-------------------Digite as credenciais ----------------");
                     System.out.print("Username: ");
                     String utilizador = input.next();
 
@@ -33,20 +39,21 @@ public class MenuAcesso {
 
                     // Se o login for válido, entra no menuAdmin()
                     loginAdmin(utilizador, senha);
-
                     break;
                 case 2:
-                    System.out.println("teste cliente");
-                    menuCliente();
+                    limparConsole();
                     //se selecionar adimin
-                    // exibir menuCliente()
+                    menuCliente();
                     break;
                 default:
                     System.out.println("\nOpção Inválida: " + opcao + "\n");
-                    break;
+                    esperarEnter();
             }
 
         }while (opcao != 0);
+
+        // Copyright
+        imprimirFicheiro("Files/GrandeEcra_Copyright.txt");
     }
 
 }

@@ -4,6 +4,8 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import static biblioteca.FuncoesAdmin.*;
+import static biblioteca.FuncoesBase.esperarEnter;
+import static biblioteca.FuncoesBase.limparConsole;
 
 public class MenuAdmin {
 
@@ -11,6 +13,9 @@ public class MenuAdmin {
         Scanner input = new Scanner(System.in);
         int opcao;
         do {
+            // limpar antes de apresentar o menu
+            limparConsole();
+
             System.out.println("=========== MENU ADMINISTRADOR ===========");
             System.out.println("1 - Consultar ficheiros ");
             System.out.println("2 - Estatisticas gerais de vendas ");
@@ -26,37 +31,44 @@ public class MenuAdmin {
 
             switch (opcao){
                 case 0:
+                    limparConsole();
                     System.out.println("Voltar ao menu principal");
-                    return;
+                    break;
                 case 1:
+                    limparConsole();
                     System.out.println("Consultar ficheiros");
                     consultarFicheiros();
                     break;
                 case 2:
+                    limparConsole();
                     System.out.println("Estatisticas gerais de vendas");
                     estatisticasVendas();
                     break;
                 case 3:
+                    limparConsole();
                     System.out.println("Receita por sala");
                     receitaSala();
                     break;
                 case 4:
+                    limparConsole();
                     System.out.println("Receita por filme");
                     receitaFilme();
                     break;
                 case 5:
+                    limparConsole();
                     System.out.println("Top 3 filmes com maior receita ");
                     topFilmesMaiorReceita();
                     break;
                 case 6:
+                    limparConsole();
                     System.out.println("Resetar lotacao de uma sala");
-                    resetarAriquivo();
+                    resetarLotacaoSala();
                     break;
                 default:
                     System.out.println("\nOpção Inválida: " + opcao + "\n");
-                    break;
+                    esperarEnter();
             }
 
-        }while (true);
+        }while (opcao != 0);
     }
 }

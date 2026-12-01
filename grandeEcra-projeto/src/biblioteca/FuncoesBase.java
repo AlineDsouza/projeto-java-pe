@@ -2,6 +2,7 @@ package biblioteca;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.Scanner;
 
 public class FuncoesBase {
@@ -15,6 +16,14 @@ public class FuncoesBase {
         input.nextLine();
     }
 
+    public static void limparConsole() {
+
+        for (int i = 0; i < 30; i++) {
+            System.out.println();
+        }
+
+    }
+
     public static void imprimirFicheiro(String caminho) throws FileNotFoundException {
 
         File ficheiro = new File(caminho);
@@ -24,6 +33,87 @@ public class FuncoesBase {
             String linha = sc.nextLine();
             System.out.println(linha);
         }
+    }
+
+    /**
+     * Função que escreve, num ficheiro, algum conteúdo
+     *
+     * @param caminho  Caminho para o ficheiro a ser escrito
+     * @param conteudo Conteúdo que queremos escrever
+     * @throws FileNotFoundException Se o ficheiro existir apaga e escreve de novo | Se o ficheiro não existir, cria um novo
+     */
+    public static void escreverFicheiro(String caminho, String conteudo) throws FileNotFoundException {
+
+        File ficheiro = new File(caminho);
+        PrintWriter pw = new PrintWriter(ficheiro);
+
+        pw.println(conteudo);
+
+        pw.close();
+    }
+
+    public  static void  escreverMatrizParaFicheiro(String caminho, String[][] matriz) throws FileNotFoundException{
+        File ficheiro = new File(caminho);
+        PrintWriter pw = new PrintWriter(ficheiro);
+        
+        //percorrer a matriz
+        for (int linha = 0; linha < matriz.length; linha++) { //percorre linha
+
+            for (int coluna = 0; coluna < matriz[linha].length; coluna++) { //percorre coluna
+
+                pw.print(matriz[linha][coluna]);
+
+                if (coluna < matriz[linha].length - 1) {
+                    pw.print(";");
+                }
+            }
+
+            if (linha < matriz.length - 1) {
+                pw.println();
+            }
+        }
+
+        pw.close();
+    }
+
+    /**
+     * Função que copia o conteúdo de um ficheiro para outro ficheiro
+     *
+     * @param caminhoOriginal Caminho do ficheiro original (que contém a informação)
+     * @param caminhoCopia    Caminho do ficheiro cópia (onde queremos colocar a informação)
+     * @throws FileNotFoundException Caso o ficheiro não seja encontrado
+     */
+    public static void copiarFicheiro(String caminhoOriginal, String caminhoCopia) throws FileNotFoundException {
+
+        File ficheiroOriginal = new File(caminhoOriginal);
+        Scanner sc = new Scanner(ficheiroOriginal);
+
+        File ficheiroCopia = new File(caminhoCopia);
+        PrintWriter pw = new PrintWriter(ficheiroCopia);
+
+        while (sc.hasNextLine()) {
+            String linhaAtual = sc.nextLine();
+            pw.println(linhaAtual);
+        }
+
+        pw.close();
+
+    }
+
+    public static int contarPalavrasFicheiro(String caminho) throws FileNotFoundException {
+
+        File ficheiro = new File(caminho);
+        Scanner sc = new Scanner(ficheiro);
+
+        int numeroPalavras=0;
+
+        while (sc.hasNext()){
+            numeroPalavras++;
+            sc.next();
+        }
+
+        return numeroPalavras;
+
     }
 
     //função mantém o cabeçalho
@@ -174,5 +264,43 @@ public class FuncoesBase {
         // apresentar estatísticas
         System.out.println("Lotação: " + lotacaoTotal + " | Disponíveis: " + lugarDisponivel + " | Ocupados: " + lugarOcupado);
     }
+
+    public static  void resetarMatriz(String[][] matrizSala){
+
+        int  lugaresLibertados = 0;
+
+        // Percorrer a matriz e reseta
+        for (int linha = 0; linha < matrizSala.length; linha++) {
+            for (int coluna = 0; coluna < matrizSala[linha].length; coluna++) {
+
+                // conta lugares ocupados
+                if (matrizSala[linha][coluna].equals("1")) {
+                    lugaresLibertados++;
+                }
+
+                // reseta lugar
+                matrizSala[linha][coluna] = "0";
+            }
+        }
+        System.out.println(lugaresLibertados + " lugares libertados.");
+    }
+
+
+    /*
+    *
+     public static void contarLugaresOcupados(String[][] matriz){
+        int lugaresOcupados = 0;
+
+        for (int linha = 0; linha < matriz.length; linha++) {
+            for (int coluna = 0; coluna < matriz[linha].length; coluna++) {
+
+                if (matriz[linha][coluna].equals("1")) {
+                    lugaresOcupados++;
+                }
+            }
+        }
+    }    *
+    *
+    * */
 
 }

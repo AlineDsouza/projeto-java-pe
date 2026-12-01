@@ -3,7 +3,7 @@ package biblioteca;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-import static biblioteca.FuncoesBase.imprimirFicheiro;
+import static biblioteca.FuncoesBase.*;
 import static biblioteca.FuncoesCliente.*;
 
 public class MenuCliente {
@@ -11,6 +11,9 @@ public class MenuCliente {
         Scanner input = new Scanner(System.in);
         int opcao;
         do {
+            // limpar antes de apresentar o menu
+            limparConsole();
+
             System.out.println("=========== MENU CLIENTE ===========");
             System.out.println("1 - Novo registo");
             System.out.println("2 - Consultar cartaz cinematografico");
@@ -27,45 +30,55 @@ public class MenuCliente {
 
             switch (opcao){
                 case 0:
+                    limparConsole();
                     System.out.println("Voltar ao menu principal");
                     return;
                 case 1:
+                    limparConsole();
                     System.out.println("Novo registo");
                     novoRegisto();
                     break;
                 case 2:
+                    limparConsole();
                     System.out.println("Consultar cartaz cinematografico ");
                     try {
                         consultarArquivos("Files/GrandeEcra_Cartaz.txt");
                     } catch (FileNotFoundException exception){
                         System.out.println("Cartaz não encontrado");
+                        esperarEnter();
                     }
 
                     break;
                 case 3:
+                    limparConsole();
                     //System.out.println("Pesquisar filmes");
                     pesquisarFilmes();
                     break;
                 case 4:
+                    limparConsole();
                     visualizarMapa();
                     break;
                 case 5:
+                    limparConsole();
                     System.out.println("Reservar bilhetes");
                     reservarBilhetes();
                     break;
                 case 6:
+                    limparConsole();
                     System.out.println("Recomendar filmes");
                     recomendarFilmes();
                     break;
                 case 7:
+                    limparConsole();
                     System.out.println("Quiz cinematografico ");
                     quiz();
                     break;
                 default:
                     System.out.println("\nOpção Inválida: " + opcao + "\n");
+                    esperarEnter();
                     break;
             }
 
-        }while (true);
+        }while (opcao != 0);
     }
 }

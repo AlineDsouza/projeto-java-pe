@@ -3,6 +3,7 @@ package biblioteca;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+import java.io.PrintWriter;
 
 import static biblioteca.FuncoesBase.*;
 import static biblioteca.MenuAdmin.menuAdmin;
@@ -75,7 +76,7 @@ public class FuncoesAdmin {
             switch (opcao){
                 case 0:
                     System.out.println("A voltar ao menu ADMIN...");
-                return;
+                break;
                 case 1:
                     caminho = "Files/GrandeEcra_Bilhetes.csv";
                     break;
@@ -114,7 +115,6 @@ public class FuncoesAdmin {
 
                 default:
                     System.out.println("Opção inválida!");
-                    break;
             }
 
         //Imprimir o conteúdo completo desse ficheiro, incluindo o cabeçalho, quando existir
@@ -194,7 +194,6 @@ public class FuncoesAdmin {
                 case "Mar":
                     receitaMar = receitaMar + valorBilhete;
                     bilheteMar++;
-
                     break;
                 case "Terra":
                     receitaTerra = receitaTerra + valorBilhete;
@@ -206,7 +205,6 @@ public class FuncoesAdmin {
                     break;
                 default:
                     System.out.println("Sala não encontrada: " + nomeSala);
-                    break;
             }
 
         }
@@ -286,9 +284,78 @@ public class FuncoesAdmin {
         esperarEnter();
     }
     public static void topFilmesMaiorReceita(){
-        System.out.println("teste top 3 func");
+        System.out.println("Em construção...");
+        esperarEnter();
     }
-    public static void resetarAriquivo(){
-        System.out.println("teste reset func");
+
+    public static void resetarLotacaoSala() throws FileNotFoundException {
+
+        Scanner input = new Scanner(System.in);
+
+        // iniciar variáveis
+        int opcao,numeroLinhas, numeroColunas, lotacaoTotal;
+
+        String caminho = "";
+        String nomeSala = "";
+        String confirmacao = "";
+
+        // menu escolher sala
+        System.out.println("Resetar lotação de uma sala");
+        System.out.println(" 1 - Mar | 2 - Terra | 3 - Sol ");
+        System.out.print("Sala a resetar: ");
+        opcao = input.nextInt();
+
+        // identificar sala escolhida
+        switch (opcao) {
+            case 1:
+                caminho = "Files/Sala_Mar.csv";
+                nomeSala = "Mar";
+                break;
+            case 2:
+                caminho = "Files/Sala_Terra.csv";
+                nomeSala = "Terra";
+                break;
+            case 3:
+                caminho = "Files/Sala_Sol.csv";
+                nomeSala = "Sol";
+                break;
+            default:
+                System.out.println("Opção inválida!");
+                break;
+        }
+
+        //pedir confimação s/n
+        System.out.print("Confirma a reposição da lotação? (S/N): ");
+        confirmacao = input.next();
+
+        //verifica confirmação
+        if (confirmacao.equalsIgnoreCase("S")) {
+
+            // Contar linhas e colunas (utilizado lotação total da sala)
+            numeroLinhas = contarLinhasFicheiro(caminho);
+            numeroColunas = contarColunasFicheiro(caminho, ";");
+
+            // Calcular lotação total
+            lotacaoTotal = numeroLinhas * numeroColunas;
+
+            // Ler matriz escolhida com cabeçalho
+            String[][] matrizSala = lerFicheiroParaMatrizCabecalho(caminho, ";");
+
+            // reseta matriz
+            resetarMatriz(matrizSala);
+
+            // guarda matriz no ficheiro
+            escreverMatrizParaFicheiro(caminho, matrizSala);
+
+            // apresenta lotação da sala (os outros resultados chamados dentro das funções acima)
+            System.out.println("Sala " + nomeSala + ": " + lotacaoTotal + " lugares disponíveis de " + lotacaoTotal + ".");
+            System.out.println("----------------------------");
+            System.out.println("A operação foi realizada com sucesso!");
+
+        } else {
+            System.out.println("Operação cancelada....");
+        }
+        esperarEnter();
+        menuAdmin();
     }
 }
