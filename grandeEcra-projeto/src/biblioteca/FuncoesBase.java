@@ -5,6 +5,8 @@ import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
+import static biblioteca.MenuCliente.menuCliente;
+
 public class FuncoesBase {
 
     /**
@@ -380,4 +382,42 @@ public class FuncoesBase {
         System.out.println();
     }
 
+    public static int contarLugaresLivres(String[][] matrizSala) throws FileNotFoundException {
+
+        //conta lugares disponiveis
+        int lugaresLivres = 0;
+
+        for (int linha = 0; linha < matrizSala.length; linha++) {
+            for (int coluna = 0; coluna < matrizSala[linha].length; coluna++) {
+
+                if (matrizSala[linha][coluna].equals("0")) {
+                    lugaresLivres++;
+                }
+
+            }
+        }
+        // Verificar se a sala está cheia
+        if (lugaresLivres == 0) {
+            System.out.println("Sala cheia!");
+            esperarEnter();
+            menuCliente();
+        }
+        return lugaresLivres;
+    }
+
+    public static int validarQuantidadeBilhetes(Scanner sc, int lugaresLivres) {
+
+        System.out.print("Quantidade de bilhetes: ");
+        int quantidadeBilhetes = sc.nextInt();
+
+        while (quantidadeBilhetes <= 0 || quantidadeBilhetes > lugaresLivres) {
+
+            System.out.println("Quantidade inválida ou lugares insuficientes!");
+
+            System.out.print("Quantidade de bilhetes: ");
+            quantidadeBilhetes = sc.nextInt();
+        }
+
+        return quantidadeBilhetes;
+    }
 }

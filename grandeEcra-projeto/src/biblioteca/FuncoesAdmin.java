@@ -142,6 +142,7 @@ public class FuncoesAdmin {
      * @throws FileNotFoundException caso o ficheiro de bilhetes não seja encontrado
      */
     public static void estatisticasVendas() throws FileNotFoundException {
+        imprimirCabecalho("ESTATÍSTICAS GERAIS DE VENDAS");
         // criar caminho para o ficheiro de bilhetes
         String caminho = "Files/GrandeEcra_Bilhetes.csv";
 
@@ -307,8 +308,24 @@ public class FuncoesAdmin {
     /**
      * Apresenta top 3 filmes com maior receita
      */
-    public static void topFilmesMaiorReceita(){
-        System.out.println("Em construção...");
+    public static void topFilmesMaiorReceita() throws FileNotFoundException {
+        // ler os dados
+        Scanner sc = new Scanner(System.in);
+
+        // caminho do ficheiro
+        String caminho = "Files/GrandeEcra_Filmes.csv";
+
+        // ficheiro e guardar numa matriz
+        String[][] matrizFilmes = lerFicheiroParaMatriz(caminho, ";");
+
+        //  menu
+        System.out.println("===== TOP 3 FILMES COM MAIOR RECEITA =====");
+
+        // código em contrução
+        System.out.println("****************************************");
+        System.out.println("           Em construção...             ");
+        System.out.println("****************************************");
+
         esperarEnter();
     }
 

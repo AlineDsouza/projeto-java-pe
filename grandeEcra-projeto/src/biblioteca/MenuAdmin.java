@@ -40,7 +40,6 @@ public class MenuAdmin {
                     break;
                 case 2:
                     limparConsole();
-                    System.out.println("Estatisticas gerais de vendas");
                     estatisticasVendas();
                     break;
                 case 3:
