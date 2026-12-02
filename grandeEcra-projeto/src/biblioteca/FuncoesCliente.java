@@ -187,8 +187,60 @@ public class FuncoesCliente {
     /**
      *  Função que permite reservar bilhetes para uma sessão de cinema.
      */
-    public static void reservarBilhetes(){
+    public static void reservarBilhetes() throws FileNotFoundException {
         System.out.println("Em construção...");
+
+        //Escolher a sala
+        Scanner sc = new Scanner(System.in);
+
+        //definir variável
+        String caminho = "";
+
+        System.out.println("Escolha a sala:");
+        System.out.println("1 - Sala Mar");
+        System.out.println("2 - Sala Terra");
+        System.out.println("3 - Sala Sol");
+        System.out.print("Opção: ");
+
+        int opcao = sc.nextInt();
+
+        switch (opcao) {
+            case 1:
+                caminho = "Files/Sala_Mar.csv";
+                break;
+
+            case 2:
+                caminho = "Files/Sala_Terra.csv";
+                break;
+
+            case 3:
+                caminho = "Files/Sala_Sol.csv";
+                break;
+
+            default:
+                System.out.println("Opção inválida!");
+        }
+
+        // ler matriz da sala
+        String[][] matrizSala = lerFicheiroParaMatriz(caminho, ";");
+
+        // mostrar mapa
+        // definir string ?????? talvez alfabeto novamente
+
+        // perguntar quantidade de bilhetes
+        System.out.print("Quantos bilhetes deseja reservar? ");
+        int quantidadeBilhetes = sc.nextInt();
+
+        // validar se existem lugares suficientes
+
+        // pedir fila e numero
+
+        // verificar se esta disponivel
+
+        // atuaizar matriz e guardar ficheiro
+
+        // mostrar reservas concluidas
+
         esperarEnter();
     }
 
