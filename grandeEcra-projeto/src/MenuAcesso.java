@@ -15,11 +15,12 @@ public class MenuAcesso {
             // limpar antes de apresentar o menu
             limparConsole();
 
-            System.out.println("=========== GRANDEECRA ===========");
-            System.out.println("Grandes histórias merecem um grande ecrã.");
+            imprimirCabecalho("MENU PRINCIPAL");
+
             System.out.println("1 - ADMIN");
             System.out.println("2 - CLIENTE");
             System.out.println("0 - SAIR");
+            System.out.println("****************************************");
 
             System.out.println("Digite a opção: ");
             opcao = input.nextInt();

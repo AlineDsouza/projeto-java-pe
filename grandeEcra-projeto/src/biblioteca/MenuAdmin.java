@@ -4,8 +4,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import static biblioteca.FuncoesAdmin.*;
-import static biblioteca.FuncoesBase.esperarEnter;
-import static biblioteca.FuncoesBase.limparConsole;
+import static biblioteca.FuncoesBase.*;
 
 public class MenuAdmin {
 
@@ -15,8 +14,8 @@ public class MenuAdmin {
         do {
             // limpar antes de apresentar o menu
             limparConsole();
+            imprimirCabecalho("MENU ADMIN");
 
-            System.out.println("=========== MENU ADMINISTRADOR ===========");
             System.out.println("1 - Consultar ficheiros ");
             System.out.println("2 - Estatisticas gerais de vendas ");
             System.out.println("3 - Receita por sala ");
@@ -24,7 +23,7 @@ public class MenuAdmin {
             System.out.println("5 - Top 3 filmes com maior receita ");
             System.out.println("6 - Resetar lotacao de uma sala ");
             System.out.println("0 - Voltar");
-
+            System.out.println("****************************************");
 
             System.out.println("Digite a opção: ");
             opcao = input.nextInt();

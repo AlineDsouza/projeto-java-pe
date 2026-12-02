@@ -9,7 +9,12 @@ import static biblioteca.MenuCliente.menuCliente;
 
 public class FuncoesCliente {
 
+    /**
+     * Função que permite registar um novo cliente.
+     */
     public static void novoRegisto(){
+        imprimirCabecalho("NOVO REGISTO");
+
         //abrir o scanner
         Scanner input = new Scanner(System.in);
 
@@ -19,36 +24,54 @@ public class FuncoesCliente {
         String nomeUtilizador, emailUtilizador;
 
         //Leitura de valores
-        System.out.println("Digite seu nome de utilizador");
+        System.out.println("Nome de utilizador: ");
         nomeUtilizador = input.next();
-        System.out.println("Digite seu email");
+        System.out.println("Email: ");
         emailUtilizador = input.next();
-        System.out.println("Digite seu número telefónico");
+        System.out.println("Número de telefone: ");
         contacto = input.next();
 
-        System.out.println("===== Cliente, inserido com sucesso =====");
+
+        System.out.println("----------------------------------------");
+        System.out.println("Cliente registado com sucesso!");
+        System.out.println("----------------------------------------");
         System.out.println("Nome: " + nomeUtilizador);
         System.out.println("Email: " + emailUtilizador);
         System.out.println("Contacto Telefónico: " + contacto);
+        System.out.println("----------------------------------------");
         esperarEnter();
     }
 
+    /**
+     * Função que consulta e apresenta os filmes em cartaz.
+     * @param caminho Caminho para o ficheiro que contém os filmes
+     * @throws FileNotFoundException Se o ficheiro não for encontrado
+     */
     public static void consultarArquivos(String caminho) throws FileNotFoundException {
         File ficheiroConsulta = new File(caminho);
         Scanner sc = new Scanner(ficheiroConsulta);
 
-        System.out.println("========FILMES EM CARTAZ=========");
-
+        // ler e apresentar cada linha do ficheiro
         while (sc.hasNextLine()) {
+            // guardar a linha lida
             String linha = sc.nextLine();
+            //print
             System.out.println(linha);
         }
 
         esperarEnter();
     }
 
+    /**
+     * Função que permite pesquisar filmes por género cinematográfico.
+     * @throws FileNotFoundException Se o ficheiro dos filmes não for encontrado
+     */
     public static void pesquisarFilmes() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
+
+        imprimirCabecalho("PESQUISAR FILMES");
+        System.out.println("****************************************");
+
         // Declarar variável
         String nomeGeneroPesquisa;
 
@@ -65,6 +88,10 @@ public class FuncoesCliente {
 
     }
 
+    /**
+     * Função que permite visualizar o mapa de uma sala de cinema.
+     * @throws FileNotFoundException Se o ficheiro da sala não for encontrado
+     */
     public static void visualizarMapa() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
 
@@ -157,15 +184,25 @@ public class FuncoesCliente {
         menuCliente();
     }
 
-
+    /**
+     *  Função que permite reservar bilhetes para uma sessão de cinema.
+     */
     public static void reservarBilhetes(){
         System.out.println("Em construção...");
         esperarEnter();
     }
+
+    /**
+     * Função que permite recomendar filmes ao cliente.
+     */
     public static void recomendarFilmes(){
         System.out.println("Em construção...");
         esperarEnter();
     }
+
+    /**
+     * Função que permite realizar um quiz sobre filmes.
+     */
     public static void quiz(){
         System.out.println("Em construção...");
         esperarEnter();

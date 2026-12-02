@@ -14,7 +14,8 @@ public class MenuCliente {
             // limpar antes de apresentar o menu
             limparConsole();
 
-            System.out.println("=========== MENU CLIENTE ===========");
+            imprimirCabecalho("MENU CLIENTE");
+
             System.out.println("1 - Novo registo");
             System.out.println("2 - Consultar cartaz cinematografico");
             System.out.println("3 - Pesquisar filmes ");
@@ -24,7 +25,7 @@ public class MenuCliente {
             System.out.println("7 - Quiz cinematografico");
             System.out.println("0 - Voltar");
 
-
+            System.out.println("****************************************");
             System.out.println("Digite a opção: ");
             opcao = input.nextInt();
 
@@ -35,7 +36,6 @@ public class MenuCliente {
                     return;
                 case 1:
                     limparConsole();
-                    System.out.println("Novo registo");
                     novoRegisto();
                     break;
                 case 2:
@@ -51,7 +51,6 @@ public class MenuCliente {
                     break;
                 case 3:
                     limparConsole();
-                    //System.out.println("Pesquisar filmes");
                     pesquisarFilmes();
                     break;
                 case 4:

@@ -9,6 +9,11 @@ import static biblioteca.FuncoesBase.*;
 import static biblioteca.MenuAdmin.menuAdmin;
 public class FuncoesAdmin {
 
+    /**
+     * Função que permite realizar o login de um administrador.
+     * @param utilizador Nome de utilizador do administrador
+     * @param senha Senha do administrador
+     */
     public static void loginAdmin(String utilizador, String senha){
         System.out.println("\n===== BEM VINDO(A) ADMIN =====");
 
@@ -41,11 +46,16 @@ public class FuncoesAdmin {
             //System.out.println("Algo não correu bem! Clique ENTER para voltar ao o menu inicial... \n");
 
             System.out.println("Erro ao encontrar o ficheiro!");
-            System.out.println(e.getMessage()); esperarEnter();
+            System.out.println(e.getMessage());
+            esperarEnter();
         }
 
     }
 
+    /**
+     * Função que permite ao administrador consultar os ficheiros do projeto.
+     * @throws FileNotFoundException Se o ficheiro selecionado não for encontrado
+     */
     public static void consultarFicheiros() throws FileNotFoundException {
 
         //submenu com os nove ficheiros do projeto
@@ -53,7 +63,7 @@ public class FuncoesAdmin {
         int opcao;
         String caminho;
 
-        //submenu
+        //submenu com os ficheiros
         do {
             System.out.println("\n===== CONSULTAR FICHEIROS =====");
             System.out.println("1 - GrandeEcra_Bilhetes.csv");
@@ -71,8 +81,7 @@ public class FuncoesAdmin {
             opcao = input.nextInt();
             caminho = "";
 
-        // administrador escolhe um ficheiro
-
+        // administrador escolhe uma opção
             switch (opcao){
                 case 0:
                     System.out.println("A voltar ao menu ADMIN...");
@@ -125,9 +134,13 @@ public class FuncoesAdmin {
             }
 
             esperarEnter();
-        } while (true);
+        } while (opcao != 0);
     }
 
+    /**
+     * Apresenta as estatísticas das vendas de bilhetes,
+     * @throws FileNotFoundException caso o ficheiro de bilhetes não seja encontrado
+     */
     public static void estatisticasVendas() throws FileNotFoundException {
         // criar caminho para o ficheiro de bilhetes
         String caminho = "Files/GrandeEcra_Bilhetes.csv";
@@ -135,7 +148,6 @@ public class FuncoesAdmin {
         String[][] matrizBilhetes = lerFicheiroParaMatriz(caminho, ";");
 
         // variáveis para as estatísticas
-
         //  total de bilhetes igual ao número de linhas da matriz
         double totalBilhetesVendidos = matrizBilhetes.length;
         double receitaTotal = 0;
@@ -156,9 +168,14 @@ public class FuncoesAdmin {
         System.out.println(" Total de bilhetes vendidos: " + totalBilhetesVendidos);
         System.out.println("Receito total: " + receitaTotal + " €");
         System.out.println("Valor médio por bilhete: " + valorMedioPorBilhete + " €");
-
-
+        esperarEnter();
     }
+
+    /**
+     * Calcula e apresenta a receita total e a quantidade de bilhetes vendidos
+     * para cada sala (Mar, Terra e Sol), com base no ficheiro de bilhetes.
+     * @throws FileNotFoundException caso o ficheiro de bilhetes não seja encontrado
+     */
     public static void receitaSala() throws FileNotFoundException {
         // cria caminho
         String caminho = "Files/GrandeEcra_Bilhetes.csv";
@@ -231,6 +248,11 @@ public class FuncoesAdmin {
 
         esperarEnter();
     }
+
+    /**
+     * Calcula e apresenta a quantidade de bilhetes vendidos (valor dado pelo utilizador)
+     * @throws FileNotFoundException caso o ficheiro de bilhetes não seja encontrado
+     */
     public static void receitaFilme() throws FileNotFoundException {
         // criar caminho
         String caminho = "Files/GrandeEcra_Bilhetes.csv";
@@ -247,7 +269,6 @@ public class FuncoesAdmin {
         Scanner input = new Scanner(System.in);
         System.out.print("Digite o título do filme: ");
         String tituloFilme = input.nextLine();
-
 
         //contar quantidade de bilhetes
         for (int i = 0; i < matrizBilhetesReceita.length; i++) {
@@ -266,7 +287,6 @@ public class FuncoesAdmin {
                 // soma o valor dos bilhetes
                 receitaTotal = receitaTotal + valorBilhete;
             }
-
         }
 
         // se não houver vendas para esse filme, avisar utilizador
@@ -283,11 +303,19 @@ public class FuncoesAdmin {
 
         esperarEnter();
     }
+
+    /**
+     * Apresenta top 3 filmes com maior receita
+     */
     public static void topFilmesMaiorReceita(){
         System.out.println("Em construção...");
         esperarEnter();
     }
 
+    /**
+     * Permite repor a lotação de uma sala
+     * @throws FileNotFoundException caso o ficheiro da sala não seja encontrado
+     */
     public static void resetarLotacaoSala() throws FileNotFoundException {
 
         Scanner input = new Scanner(System.in);

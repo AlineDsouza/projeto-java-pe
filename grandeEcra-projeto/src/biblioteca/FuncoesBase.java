@@ -7,6 +7,10 @@ import java.util.Scanner;
 
 public class FuncoesBase {
 
+    /**
+     *Aguarda que o utilizador pressione a tecla ENTER
+     * para continuar a execução do programa.
+     */
     public static void esperarEnter() {
 
         Scanner input = new Scanner(System.in);
@@ -16,6 +20,10 @@ public class FuncoesBase {
         input.nextLine();
     }
 
+    /**
+     * Limpa o console, imprimindo várias linhas em branco
+     * para afastar o conteúdo apresentado anteriormente.
+     */
     public static void limparConsole() {
 
         for (int i = 0; i < 30; i++) {
@@ -24,6 +32,12 @@ public class FuncoesBase {
 
     }
 
+    /**
+     *  Lê e apresenta no console o conteúdo de um ficheiro
+     *  linha por linha
+     * @param caminho caminho do ficheiro a consultar
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
     public static void imprimirFicheiro(String caminho) throws FileNotFoundException {
 
         File ficheiro = new File(caminho);
@@ -40,7 +54,7 @@ public class FuncoesBase {
      *
      * @param caminho  Caminho para o ficheiro a ser escrito
      * @param conteudo Conteúdo que queremos escrever
-     * @throws FileNotFoundException Se o ficheiro existir apaga e escreve de novo | Se o ficheiro não existir, cria um novo
+     * @throws FileNotFoundException caso não seja possível criar ou abrir o ficheiro
      */
     public static void escreverFicheiro(String caminho, String conteudo) throws FileNotFoundException {
 
@@ -52,10 +66,16 @@ public class FuncoesBase {
         pw.close();
     }
 
+    /**
+     * Escreve os valores de uma matriz num ficheiro
+     * @param caminho caminho do ficheiro a escrever
+     * @param matriz matriz com os dados a guardar
+     * @throws FileNotFoundException caso não seja possível criar ou abrir o ficheiro
+     */
     public  static void  escreverMatrizParaFicheiro(String caminho, String[][] matriz) throws FileNotFoundException{
         File ficheiro = new File(caminho);
         PrintWriter pw = new PrintWriter(ficheiro);
-        
+
         //percorrer a matriz
         for (int linha = 0; linha < matriz.length; linha++) { //percorre linha
 
@@ -72,7 +92,6 @@ public class FuncoesBase {
                 pw.println();
             }
         }
-
         pw.close();
     }
 
@@ -100,6 +119,12 @@ public class FuncoesBase {
 
     }
 
+    /**
+     * Conta o número de palavras existentes num ficheiro
+     * @param caminho caminho do ficheiro a consultar
+     * @return  número total de palavras encontradas no ficheiro
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
     public static int contarPalavrasFicheiro(String caminho) throws FileNotFoundException {
 
         File ficheiro = new File(caminho);
@@ -116,7 +141,12 @@ public class FuncoesBase {
 
     }
 
-    //função mantém o cabeçalho
+    /**
+     * Apresenta os elementos de uma matriz no console,
+     * mantendo o cabeçalho quando este existe.
+     *
+     * @param matriz matriz que contém os dados a apresentar
+     */
     public static void imprimirMatriz(String[][] matriz) {
 
         // Impressão da matriz
@@ -128,6 +158,12 @@ public class FuncoesBase {
         }
     }
 
+    /**
+     * Conta o número de linhas existentes num ficheiro
+     * @param caminho caminho do ficheiro a consultar
+     * @return número total de linhas do ficheiro
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
     public static int contarLinhasFicheiro(String caminho) throws FileNotFoundException {
 
         File ficheiro = new File(caminho);
@@ -144,6 +180,14 @@ public class FuncoesBase {
 
     }
 
+    /**
+     * Conta o número de colunas existentes na primeira linha
+     * de um ficheiro, utilizando o separador indicado.
+     * @param caminho caminho do ficheiro a consultar
+     * @param separador separador utilizado para dividir os campos
+     * @return número de colunas encontradas na primeira linha
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
     public static int contarColunasFicheiro(String caminho, String separador) throws FileNotFoundException {
         File ficheiro = new File(caminho);
         Scanner sc = new Scanner(ficheiro);
@@ -157,7 +201,14 @@ public class FuncoesBase {
         return colunas.length;
     }
 
-    // sem cabeçalho
+    /**
+     * Lê os dados de um ficheiro e guarda-os numa matriz
+     * (sem cabeçalho)
+     * @param caminho caminho do ficheiro a ler
+     * @param separador separador utilizado para dividir os campos
+     * @return matriz com os dados do ficheiro, sem o cabeçalho
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
     public static String[][] lerFicheiroParaMatriz(String caminho, String separador) throws FileNotFoundException {
 
         int numeroLinhas = contarLinhasFicheiro(caminho);
@@ -189,7 +240,14 @@ public class FuncoesBase {
         return matrizFilmes;
     }
 
-    // com cabeçalho
+    /**
+     * Lê os dados de um ficheiro e guarda-os numa matriz
+     * (com cabeçalho)
+     * @param caminho caminho do ficheiro a ler
+     * @param separador separador utilizado para dividir os campos
+     * @return matriz com os dados do ficheiro, incluindo o cabeçalho
+     * @throws FileNotFoundException caso o ficheiro não seja encontrado
+     */
     public static String[][] lerFicheiroParaMatrizCabecalho(String caminho, String separador) throws FileNotFoundException {
 
         int numeroLinhas = contarLinhasFicheiro(caminho);
@@ -217,6 +275,11 @@ public class FuncoesBase {
         return matrizFilmes;
     }
 
+    /**
+     * Pesquisa e apresenta os filmes de um determinado género
+     * @param matriz matriz que contém os dados dos filmes
+     * @param genero género cinematográfico a pesquisar
+     */
     public static void pesquisarFilmeGenero(String[][] matriz, String genero){
 
         System.out.println("Filmes de " + genero);
@@ -234,6 +297,11 @@ public class FuncoesBase {
         }
     }
 
+    /**
+     * Apresenta o mapa da sala, identificando as filas
+     * @param matrizSala matriz que contém a ocupação dos lugares da sala
+     * @param linhaAlfabeto vetor com as letras correspondentes às filas
+     */
     public static void imprimirMapaSala(String[][] matrizSala, String[] linhaAlfabeto) {
 
         // percorrer a matriz para apresentar as filas e os lugares
@@ -256,6 +324,13 @@ public class FuncoesBase {
         }
     }
 
+    /**
+     * Apresenta as estatísticas da ocupação da sala
+     * @param lotacaoTotal número total de lugares da sala
+     * @param lugarDisponivel número de lugares disponíveis
+     * @param lugarOcupado número de lugares ocupados
+     * @param taxaOcupacao taxa de ocupação da sala
+     */
     public static void imprimirEstatisticas(int lotacaoTotal, int lugarDisponivel, int lugarOcupado, int taxaOcupacao) {
 
         // apresentar mensagem
@@ -265,6 +340,10 @@ public class FuncoesBase {
         System.out.println("Lotação: " + lotacaoTotal + " | Disponíveis: " + lugarDisponivel + " | Ocupados: " + lugarOcupado);
     }
 
+    /**
+     * Repõe todos os lugares da matriz da sala para disponíveis
+     * @param matrizSala matriz que contém a ocupação dos lugares da sala
+     */
     public static  void resetarMatriz(String[][] matrizSala){
 
         int  lugaresLibertados = 0;
@@ -285,22 +364,20 @@ public class FuncoesBase {
         System.out.println(lugaresLibertados + " lugares libertados.");
     }
 
+    /**
+     * Apresenta o cabeçalho do programa GrandeEcra
+     * @param titulo  título a apresentar no cabeçalho
+     */
+    public static void imprimirCabecalho(String titulo) {
 
-    /*
-    *
-     public static void contarLugaresOcupados(String[][] matriz){
-        int lugaresOcupados = 0;
-
-        for (int linha = 0; linha < matriz.length; linha++) {
-            for (int coluna = 0; coluna < matriz[linha].length; coluna++) {
-
-                if (matriz[linha][coluna].equals("1")) {
-                    lugaresOcupados++;
-                }
-            }
-        }
-    }    *
-    *
-    * */
+        System.out.println();
+        System.out.println("****************************************");
+        System.out.println("*             GRANDEECRA              *");
+        System.out.println("*       GRANDES HISTÓRIAS...         *");
+        System.out.println("****************************************");
+        System.out.println();
+        System.out.println("             " + titulo);
+        System.out.println();
+    }
 
 }
