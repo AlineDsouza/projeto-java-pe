@@ -28,6 +28,8 @@ public class MenuAcesso {
                 switch (opcao){
                 case 0:
                     limparConsole();
+                    // Copyright
+                    imprimirFicheiro("Files/GrandeEcra_Copyright.txt");
                     break;
                 case 1:
                     limparConsole();
@@ -52,9 +54,6 @@ public class MenuAcesso {
             }
 
         }while (opcao != 0);
-
-        // Copyright
-        imprimirFicheiro("Files/GrandeEcra_Copyright.txt");
     }
 
 }
